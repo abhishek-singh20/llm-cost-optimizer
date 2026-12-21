@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LLM Cost Optimizer
 
-## Getting Started
+## Project Overview
 
-First, run the development server:
+LLM Cost Optimizer is a **workload-based LLM cost analysis and optimization web application** under development. The planned application will let users enter workload details — provider, model, request volume, token usage, task type, and optimization preferences — to estimate current spend, compare suitable alternatives, and calculate potential savings. Optional AI-assisted natural-language intake and manual workload entry are planned features. This is **not** a real-time API monitoring or live usage tracking platform.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Technology Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Technology | Version | Purpose |
+|------------|---------|---------|
+| Next.js | 16.5.3 | React framework with server-side rendering and API routes |
+| React | 19.3.1 | Component library for UI |
+| TypeScript | 5.9.3 | Static type checking |
+| Tailwind CSS | 4.3.3 | Utility-first CSS framework |
+| Node.js | 24.24.0 | JavaScript runtime |
+| npm | 11.21.3 | Package manager |
+| Git | 2.53.0 | Version control |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local Setup Instructions (Ubuntu/WSL2)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
+- Ubuntu 26.04 or WSL2 on Windows 11
+- Node.js 24.24.0
+- npm 11.21.3
+- Git 2.53.0
 
-## Learn More
+### Setup Steps
 
-To learn more about Next.js, take a look at the following resources:
+1. **Navigate to the project**
+   ```bash
+   cd /path/to/llm-cost-optimizer
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies** (using `npm ci` for reproducible installs)
+   ```bash
+   npm ci
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Start the development server**
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+4. **Open in browser**
+   Navigate to http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development Commands
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Create production build |
+| `npm run start` | Start production server |
+| `npm run lint` | Run ESLint |
+
+## Current Project Status
+
+**Part 1: Documentation Foundation - IN PROGRESS**
+
+### Completed Setup (December 18–19, 2026)
+- ✅ Next.js project initialized (v16.5.3) on Windows — **December 18**
+- ✅ React 19.3.1 installed
+- ✅ TypeScript configured
+- ✅ Tailwind CSS 4.3.3 integrated
+- ✅ ESLint configured
+- ✅ Dependencies installed via `npm ci` on Ubuntu WSL2 — **December 19**
+- ✅ Node.js v24.24.0, npm 11.21.3, Git 2.53.0 verified on Ubuntu — **December 19**
+- ✅ Git repository initialized on `main` branch with first commit — **December 19**
+- ✅ Production build succeeded in Windows environment — **December 18**
+
+### Planned Features (Not Yet Implemented)
+- [ ] Workload input form with multiple workload lines and persistence
+- [ ] AI-assisted natural-language workload intake with manual fallback
+- [ ] Multi-provider model and pricing catalog
+- [ ] Deterministic cost calculation and optimization engine
+- [ ] Optimization recommendations: model downgrade, prompt caching, batch processing, request routing, and committed capacity only where verified
+- [ ] Results dashboard with savings breakdown and comparisons
+- [ ] Email lead capture with backend persistence
+- [ ] Shareable public report URL with private information excluded
+- [ ] Automated tests and CI/CD
+- [ ] `.env.example` and security controls
+
+---
+
+*This project was initialized with AI coding assistance (Claude). All configurations reviewed by human developer.*

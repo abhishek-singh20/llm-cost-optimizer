@@ -39,4 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-!.env.example
+
+# database
+/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
