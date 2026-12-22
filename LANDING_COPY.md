@@ -1,123 +1,145 @@
 # Landing Page Copy
 
-## Overview
+## Document Status
 
-This document contains **draft, pre-launch marketing copy** for the LLM Cost Optimizer landing page. **No features are implemented or deployed.** This is pre-launch planning copy for an MVP that has not been built. All features described are **planned** unless explicitly marked as implemented. No customer outcomes, metrics, security certifications, or product capabilities are claimed as real.
+This document contains marketing copy and positioning proposals for the implemented LLM Cost Optimizer MVP.
 
----
+The application is deployed and publicly accessible. Core workload calculation, pricing lookup, batch and caching scenarios, report generation, and lead capture are implemented.
+
+AI-assisted natural-language intake and advanced optimization recommendations remain planned.
 
 ## Hero Section
 
-### Headline Options (Testing — All Planned)
+### Headline Options
 
-1. **"Estimate Your LLM Costs Before You Spend"**
-2. **"Model Workloads. Compare Providers. Optimize Spend."**
-3. **"LLM Cost Analysis Before You Commit"**
-4. **"Plan LLM Workloads. Compare Costs. Save Money."**
+1. **Estimate Your LLM Costs Before You Spend**
+2. **Model Workloads. Compare Providers. Understand Costs.**
+3. **Plan LLM Workloads Before You Commit**
+4. **Analyze LLM Costs With Workload-Based Estimates**
 
-### Subheadline (Planned)
+### Subheadline
 
-> Manually enter your LLM workloads — provider, model, request volume, tokens, and optimization preferences — and get a deterministic cost estimate with optimization alternatives. Optional AI-assisted intake converts natural-language descriptions into structured workload data. **No live API connections, no real-time monitoring, no automatic usage ingestion.**
+Enter your LLM workload details manually, including provider, model, monthly requests, and token usage. Get deterministic monthly and annual cost estimates with batch processing and prompt caching scenarios.
 
-### Primary CTA (Planned)
+No live API connections, real-time monitoring, or automatic usage ingestion.
 
-- **Text:** "Join the Waitlist for Early Access" (proposed; waitlist not implemented)
-- **Secondary:** "View Documentation"
+### Primary CTA
 
-### Trust Indicators (Not Applicable — Pre-Launch)
+- **Text:** Try the Cost Calculator
+- **Secondary:** View Project Documentation
 
-- No customer logos, certifications, or usage metrics exist yet
-- Placeholder: "Coming after real customer feedback"
+### Trust Indicators
 
----
+- Workload-based cost estimation.
+- Deterministic calculation engine.
+- Multiple provider pricing catalog.
+- No provider API keys required.
+
+No customer testimonials, certifications, or independently verified customer outcomes are claimed.
 
 ## Problem Section
 
-### Headline: "LLM Costs Are Hard to Predict"
+### Headline: LLM Costs Are Difficult to Predict
 
-### Pain Points (Hypothesized)
+### Pain Points
 
 | Problem | Description |
 |---------|-------------|
-| **No unified cost model** | Each provider has different pricing, billing cycles, and token definitions — making cross-provider comparison manual and error-prone |
-| **Surprise bills** | Without upfront modeling, actual spend often exceeds projections |
-| **Model selection by habit** | Engineers choose models by familiarity, not cost-effectiveness for the specific task |
-| **No optimization visibility** | Hard to know if a cheaper model, batch processing, or prompt caching would work for a given workload |
-| **Manual spreadsheet modeling** | Teams build one-off spreadsheets that break when pricing or workloads change |
+| Different provider pricing | Providers use different input, output, caching, and batch pricing structures. |
+| Uncertain workload costs | Teams may struggle to estimate costs before deploying an LLM workload. |
+| Model selection | Choosing a model without comparing workload requirements can lead to unnecessary spending. |
+| Optimization visibility | Batch processing and prompt caching can affect costs, but savings depend on workload eligibility. |
+| Manual calculations | Spreadsheet-based cost estimates can become difficult to maintain. |
 
 ---
 
 ## Solution Section
 
-### Headline: "Model Your Workloads. Compare Costs. Optimize With Confidence."
+### Headline: Model Your Workloads. Understand Your Costs.
 
-### Feature Highlights (All Planned — Not Implemented)
+### Implemented Features
 
-#### 1. Manual Workload Input (Planned)
-> Enter workloads manually: provider, model, monthly requests, average input/output tokens, task type, quality requirement, repeated-prefix share %, and batch-eligible %. Add multiple workload lines. All fields editable.
+#### 1. Manual Workload Input
+Enter provider, model, monthly requests, average input/output tokens, task type, and quality requirements. Multiple workloads can be included in one report.
 
-#### 2. Optional AI-Assisted Intake (Planned — Optional)
-> Paste a natural-language description of your workload; AI converts it into structured workload entries for review and editing. **Manual entry always works without AI.**
+#### 2. Multi-Provider Pricing Catalog
+The catalog includes OpenAI, Anthropic, Google, Mistral, DeepSeek, and Groq. Pricing records maintain verification status. Unverified pricing must not be treated as confirmed.
 
-#### 3. Multi-Provider Pricing Catalog (Planned)
-> Candidate model IDs and pricing are tracked against official provider sources with separate verification statuses and dates. Model ID verification does not imply pricing verification. Pricing research is incomplete; only individually verified model and pricing entries should be used in calculations.
+#### 3. Deterministic Cost Engine
+Calculates estimated monthly and annual costs using available pricing records and workload inputs.
 
-#### 4. Deterministic Cost Engine (Planned)
-> Planned calculations use verified input/output prices. Optimization passes are applied sequentially: quality-constrained model downgrade, prompt caching using eligible cached input tokens and verified cache-read/cache-write rates, batch processing using eligible request volume and verified batch discounts, request routing, and committed capacity where official pricing and eligibility are verified. The calculation design must track eligible volume to avoid double-counting savings.
+#### 4. Batch Processing Scenario
+Estimates potential savings for the portion of workload eligible for batch processing, using configured pricing data.
 
-#### 5. Optimization Results Dashboard (Planned)
-> Current estimated monthly spend, optimized estimated spend, potential annual savings, per-workload breakdown with before/after each optimization, ranked alternatives with trade-offs.
+#### 5. Prompt Caching Scenario
+Estimates potential savings using eligible repeated-prefix tokens and applicable cache pricing inputs.
 
-#### 6. Email Lead Capture & Shareable Reports (Planned)
-> Capture email for follow-up. Generate shareable public report URLs with UUID — private information (email, company) excluded.
+#### 6. Results Dashboard and Reports
+Displays workload estimates, aggregate costs, and optimization scenarios. Users can generate a report with a UUID-based URL and retrieve the saved report.
 
----
+#### 7. Email Lead Capture
+Users can submit their name and email address with consent to receive project updates.
 
-## Social Proof (Not Available — Pre-Launch)
+## Planned Features
 
-> **No customer testimonials exist yet.** Genuine testimonials will only be added after real customer feedback is collected during alpha/beta phases.
->
-> *Placeholder: "Customer testimonials coming after alpha launch."*
+The following capabilities are not implemented in the current MVP:
 
----
-
-## Pricing (Unvalidated Hypotheses — Not Finalized)
-
-### Pricing Tiers (Proposed Post-MVP — Unvalidated)
-
-| Tier | Target | Price (Hypothesis) | Proposed Features (Post-MVP — Unvalidated) |
-|------|--------|-------------------|--------------------------------------------|
-| Free | Individuals, small projects | $0/mo | 3 workloads, 2 providers, 30-day history, manual entry only |
-| Pro | Individual developers, small teams | $19–29/mo (assumption) | Unlimited workloads, all providers, AI intake, 1yr history, shareable reports |
-| Team | Growing teams | $49–99/mo (assumption) | Multi-user, SSO, API access, unlimited history |
-| Enterprise | Large orgs | Custom (assumption) | On-prem option, custom contracts, dedicated support |
-
-**Status:** All prices, tiers, and features are **unvalidated proposals** — not validated, not finalized, and **not part of the current MVP scope**. Features listed (SSO, API access, multi-user, on-prem, dedicated support, 1yr history, AI intake) are **proposed post-MVP features** and are not implemented or required for the current MVP. No pricing page exists.
+- AI-assisted natural-language workload intake.
+- Advanced model downgrade recommendations.
+- Intelligent request routing recommendations.
+- Committed-capacity optimization.
+- API rate limiting and request body size limits.
+- Expanded report privacy and access controls.
 
 ---
 
-## FAQ (Draft — Reflects Planned MVP Scope)
+## Social Proof
 
-**Q: Which providers and models do you support?**
-A: The planned catalog covers OpenAI, Anthropic, Google, Mistral, DeepSeek, and Groq. Model IDs and pricing have separate verification statuses. Some model IDs remain unverified, and pricing research is incomplete. Only individually verified model and pricing entries should be used in calculations. No live provider API connections are planned.
+No customer testimonials or independently verified customer outcomes are currently available.
 
-**Q: Do you connect to my provider accounts or ingest live usage?**
-A: No. This is **not** a live monitoring or usage-ingestion product. You manually enter workload parameters (or use optional AI intake). We do not connect to provider APIs, fetch live usage, or store API keys.
+Genuine testimonials will only be added after real customer feedback is collected.
 
-**Q: How accurate are the cost calculations?**
-A: The planned catalog uses official public pricing sources and records verification dates. Pricing research is incomplete and dated December 19, 2026. Long-context premiums, batch discounts, cache rates, and committed-capacity rates must only be used where officially documented and verified. No 24-hour pricing updates are promised.
+---
 
-**Q: Is my data secure? Do you store API keys?**
-A: The planned product will not connect to your provider accounts or request your provider API keys. Data storage, retention, and privacy terms have not yet been finalized or implemented. Optional AI-assisted intake may send workload text to an AI provider through a server-side integration. Data handling details must be disclosed before launch.
+## Pricing
 
-**Q: Can I self-host?**
-A: Self-hosting is a proposed post-MVP feature (Enterprise tier hypothesis). Not available in MVP. No timeline committed.
+The product does not currently have finalized commercial pricing or subscription tiers.
 
-**Q: What's the implementation time?**
-A: The planned product is a browser-based web application. It is not yet deployed or available. Manual entry and optional AI-assisted intake are planned; final setup and AI provider configuration details have not been finalized.
+Any future Free, Pro, Team, or Enterprise plans are proposals only and require customer validation.
 
-**Q: What optimization levers are included?**
-A: Planned levers include quality-constrained model downgrade, prompt caching using eligible cached tokens and verified cache-read/cache-write pricing, batch processing using eligible request volume and verified discounts, request routing, and committed capacity where official pricing and eligibility are verified. Savings must be calculated sequentially without double-counting.
+Potential future features such as SSO, multi-user access, API access, self-hosting, and dedicated support are not part of the current MVP.
+
+---
+
+## FAQ
+
+**Q: What does LLM Cost Optimizer do?**
+
+A: It estimates LLM workload costs using manually entered workload information and available pricing records. It also provides batch processing and prompt caching cost scenarios.
+
+**Q: Which providers are included?**
+
+A: The catalog includes OpenAI, Anthropic, Google, Mistral, DeepSeek, and Groq. Individual model and pricing records may have different verification statuses.
+
+**Q: Does it monitor live API usage?**
+
+A: No. It is a workload-based estimation tool, not a real-time monitoring or usage-ingestion platform.
+
+**Q: Do I need to provide provider API keys?**
+
+A: No provider API keys are required for the current cost calculation workflow.
+
+**Q: How accurate are the estimates?**
+
+A: Estimates depend on the entered workload values and the availability and verification status of pricing records. Actual provider bills may differ.
+
+**Q: Does it use AI to calculate costs?**
+
+A: No. Cost calculations use a deterministic calculation engine. AI-assisted natural-language intake remains planned.
+
+**Q: Can I generate a report?**
+
+A: Yes. The application supports report generation and retrieval through UUID-based report URLs. Public report privacy and access controls still require further review.
 
 ---
 
@@ -125,10 +147,23 @@ A: Planned levers include quality-constrained model downgrade, prompt caching us
 
 ### Estimate Your LLM Workload Costs Before You Commit
 
-**Join the waitlist for early access.** (Proposed CTA; waitlist functionality is not yet implemented.)
+Explore the calculator and compare estimated costs across supported providers and optimization scenarios.
 
-[Join Waitlist] [Read Documentation]
+**Primary CTA:** Try the Cost Calculator
+
+**Secondary CTA:** View Project Documentation
 
 ---
 
-*This document is **draft, pre-launch copy** for a planned MVP. No features are implemented, deployed, or available. No customer outcomes, metrics, security certifications, or product capabilities are claimed as real. All claims are planned or hypothesized. Document will be updated as implementation progresses and real customer feedback is collected.*
+## Product Limitations and Disclaimers
+
+- Cost estimates are not guaranteed provider billing amounts.
+- Pricing availability and verification status vary by model.
+- The application does not monitor live provider usage.
+- AI-assisted intake and advanced model recommendations are not yet implemented.
+- Public report privacy and access controls require further review.
+- No customer savings or performance outcomes are claimed.
+
+---
+
+*This document describes the current MVP positioning and proposed marketing copy. Update it as product capabilities and verification status change.*

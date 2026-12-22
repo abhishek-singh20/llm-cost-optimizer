@@ -2,138 +2,149 @@
 
 ## System Overview
 
-This document describes the planned architectural design of the LLM Cost Optimizer — a workload-based cost optimization calculator. **Implementation has not started; this document reflects the planned design.**
+LLM Cost Optimizer is a workload-based LLM cost analysis application. Users enter workload details and receive deterministic monthly and annual cost estimates, including batch processing and prompt caching scenarios.
 
-## High-Level Architecture
+The application uses Next.js App Router, Neon PostgreSQL for persistent storage, and Vercel for production deployment.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        Client (Browser)                      │
-│  ┌─────────────────┐  ┌─────────────────┐                   │
-│  │ Workload Input  │  │  AI Intake      │  (optional)       │
-│  │ Form + Tables   │  │  (NL → JSON)    │                   │
-│  └────────┬────────┘  └────────┬────────┘                   │
-└───────────┼────────────────────┼────────────────────────────┘
-            │                    │
-            ▼                    ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Next.js Application (App Router)          │
-│  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────┐  │
-│  │  API Routes     │  │  Server Actions │  │  Server     │  │
-│  │  /api/calculate │  │  (persist,     │  │  Components │  │
-│  │  /api/reports   │  │   lead capture) │  │  (results)  │  │
-│  └────────┬────────┘  └────────┬────────┘  └─────────────┘  │
-└───────────┼────────────────────┼────────────────────────────┘
-            │                    │
-     ┌──────┴──────┐      ┌─────┴─────┐
-     ▼             ▼      ▼           ▼
-┌─────────┐  ┌────────────┐  ┌──────────────┐
-│ Pricing │  │  Cost      │  │  Backend     │
-│ Database│  │  Engine    │  │  Services    │
-│ (local) │  │ (determin- │  │ (leads, DB,  │
-│         │  │  istic)    │  │  rate limit, │
-│         │  │            │  │  reports)    │
-└─────────┘  └────────────┘  └──────────────┘
-```
+This is not a real-time API monitoring or live usage tracking platform.
 
-## Technology Choices
+## Technology Stack
 
-| Layer | Choice | Rationale |
-|-------|--------|-----------|
-| Framework | Next.js 16 (App Router) | Server components, API routes, server actions |
-| Language | TypeScript | Type safety for calculations, API contracts |
-| Styling | Tailwind CSS | Rapid UI, consistent design system |
-| State | React Server Components + Client Components | Minimal client bundle, server-rendered results |
-| Data Fetching | Server Actions + API Routes | Secure mutations, caching control |
-| Database | TBD (PostgreSQL/SQLite) | Persistence for workloads, leads, reports |
-| AI Intake | LLM API (server-side only) | Natural language → structured workload JSON |
+| Layer | Technology | Status |
+|-------|------------|--------|
+| Framework | Next.js 16 App Router | Implemented |
+| Language | TypeScript | Implemented |
+| UI | React 19 | Implemented |
+| Styling | Tailwind CSS 4 | Implemented |
+| Validation | Zod | Implemented |
+| Database | Neon PostgreSQL | Implemented |
+| Deployment | Vercel | Deployed |
+| Testing | Vitest | Implemented |
 
-## Component Architecture
+## Application Components
 
-### Server Components (Default)
-- Landing page, calculator layout
-- Results display (current spend, optimized spend, savings, breakdown)
-- Public shareable report pages
+### Client-Side Components
 
-### Client Components (Interactive)
-- Workload input form (add/edit/remove workloads)
-- Workload table with inline validation
-- AI Intake textarea + "Convert" button
-- Model/tier selectors, token inputs, checkboxes
+- Workload input form with multiple workload support.
+- Provider and model selection.
+- Request volume and token inputs.
+- Task type and quality requirement selection.
+- Cost results and savings breakdown.
+- Lead capture form with consent and validation feedback.
 
-## User Input Model (Planned)
+### API Routes
 
-Each workload entry captures:
-- **Provider**: OpenAI, Anthropic, Google, etc.
-- **Model**: Specific model identifier
-- **Requests/month**: Integer
-- **Avg input tokens**: Integer
-- **Avg output tokens**: Integer
-- **Task type**: Chat | Classification / Extraction | Summarization | Code Generation | RAG / Q&A | Agentic / Multi-step
-- **Quality requirement**: Must stay frontier | Good enough is fine | Cheapest that works
-- **Repeated-prefix share**: % (for prompt caching eligibility)
-- **Batch-eligible %**: % of requests that can wait up to 24 hours
+- `POST /api/leads`: validates and stores lead submissions.
+- `POST /api/reports`: validates workloads, calculates cost scenarios, and stores report snapshots.
+- `GET /report/[id]`: retrieves and displays a saved report using its UUID.
 
-AI Intake accepts free-text description and returns the same structured fields for review/edit.
+## User Input Model
 
-## Cost Engine (Planned)
+Each workload can include:
 
-### Pricing Database
-- Local JSON/DB file with per-model pricing (input, output, cache read, batch)
-- Versioned, manually updated from provider pricing pages
-- No live API calls to providers for pricing
-- Source-verified; no live provider usage ingestion or real-time API monitoring
+- Provider and model
+- Monthly request volume
+- Average input tokens
+- Average output tokens
+- Task type
+- Quality requirement
+- Repeated-prefix percentage
+- Batch-eligible percentage
+- Cache-related inputs where applicable
 
-### Calculation Pipeline (Deterministic)
-```
-Workload[] → Token Totals → Tiered Pricing Lookup
-    → Base Cost
-    → Optimization Passes:
-       1. Model Downgrade (quality-aware tier substitution)
-       2. Prompt Caching (repeated-prefix share × cache price)
-       3. Batch Processing (batch-eligible % × batch price)
-       4. Request Routing (cheapest provider for compatible models)
-       5. Committed Capacity (only when official pricing, eligibility, and applicable terms are verified; no invented thresholds or discounts)
-    → Optimized Cost
-    → Savings = Base - Optimized (no double-counting: passes apply sequentially to residual)
-```
+The calculator supports multiple workloads in one report.
 
-**Optimization calculations are deterministic. AI is used only for optional natural-language workload intake. Manual input works without AI.**
+AI-assisted natural-language intake is not implemented. Users currently enter workload information manually.
 
-### Output Schema
-- Current monthly spend
-- Optimized monthly spend
-- Annual savings projection
-- Per-workload breakdown (before/after each optimization)
-- Ranked optimization recommendations with rationale
 
-## Backend Services (Planned)
 
-| Service | Responsibility |
-|---------|----------------|
-| Lead Capture | Store email + workload summary for follow-up |
-| Persistence | Save workload configurations, calculation results (multiple workload lines, persistence across reloads) |
-| Rate Limiting | Per-IP limits on `/api/calculate` and AI Intake |
-| Public Reports | Generate shareable, read-only result pages with UUID; exclude email and company information |
-| AI Intake Proxy | Server-side LLM call; API key never leaves server |
+## Cost Engine
 
+### Pricing Catalog
+
+- Uses local pricing data.
+- Does not retrieve live provider usage or pricing through provider APIs.
+- Pricing must be verified against official provider sources.
+- Unverified pricing must not be presented as confirmed.
+
+### Calculation Pipeline
+
+Workload Inputs → Input Validation → Pricing Lookup → Base Cost Calculation
+
+Optimization scenarios:
+- Batch processing
+- Prompt caching
+
+The application calculates monthly and annual cost estimates and presents potential savings.
+
+Cost calculations are deterministic. AI is not used to calculate costs or generate optimization results.
+
+Advanced model downgrade, request routing, and committed-capacity recommendations remain planned work.
+
+## Backend and Persistence
+
+| Service | Responsibility | Status |
+|---------|----------------|--------|
+| Lead Capture API | Validate and store contact submissions | Implemented |
+| Database | Persist leads and report snapshots | Implemented |
+| Report Generation API | Calculate and save report data | Implemented |
+| Public Report Retrieval | Retrieve reports by UUID | Implemented |
+| AI Intake API | Convert natural language into workload data | Not implemented |
+| API Rate Limiting | Limit abusive API requests | Pending |
+| Request Body Limits | Restrict oversized requests | Pending |
+
+Database access uses the server-side `DATABASE_URL` environment variable. Database credentials must never be exposed to the browser or committed to Git.
 ## Security Considerations
 
-- All provider API keys (for AI Intake only) stored in server env vars
-- No user-provided API keys accepted
-- Input validation on all workload fields (Zod schemas)
-- Rate limiting on calculation and AI endpoints
-- CSRF protection via Next.js defaults
-- Public reports are read-only, no PII exposure (email and company information excluded)
+Implemented:
+- Zod validation for lead and report API inputs.
+- Server-side database access.
+- Environment-based database credentials.
+- Consent validation for lead submissions.
+- Hidden honeypot field in lead capture.
 
-## Scalability Notes
+Pending review:
+- API rate limiting.
+- Request body size limits.
+- Public report access and privacy controls.
+- Full production security review.
 
-**PENDING:** Define caching for pricing lookups, database connection pooling, rate limit storage (Redis vs in-memory), CDN for static assets.
+Public report URLs use UUID identifiers. UUID-based access should not be treated as a complete authorization or privacy mechanism.
+
+## Testing
+
+The project includes Vitest tests for:
+- Cost engine calculations.
+- Pricing data.
+- Lead API validation and behavior.
+
+Latest recorded verification:
+- 19 automated tests passed.
+- TypeScript type checking passed.
+- ESLint passed.
+- Production build passed.
+
+Dedicated Reports API tests remain pending.
 
 ## Deployment Architecture
 
-**PENDING:** Target platform (Vercel), environment variables, database provisioning, preview deployments. Database and deployment choices marked TBD where not selected.
+- Application hosting: Vercel.
+- Database: Neon PostgreSQL.
+- Database connection: `DATABASE_URL` configured as a server-side environment variable.
+- Source control: GitHub.
+- Production deployment: completed.
+
+## Future Work
+
+- AI-assisted natural-language workload intake.
+- Advanced model downgrade and request-routing recommendations.
+- Committed-capacity optimization based on verified provider terms.
+- API rate limiting and request body size limits.
+- Public report privacy and access-control review.
+- Dedicated Reports API tests.
+- CI/CD automation.
+- Final security review.
 
 ---
 
-*This document describes the planned architecture. No implementation exists yet. No feature is implemented. Architecture decisions will evolve as implementation progresses.*
+*This document describes the current implemented MVP and clearly identifies planned capabilities. Architecture details may evolve as the product develops.*

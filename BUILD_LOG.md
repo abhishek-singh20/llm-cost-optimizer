@@ -1,65 +1,71 @@
 # Build Log
 
-## December 18, 2026 (Windows Environment)
-
-### Completed Work
+## December 18, 2026 — Initial Setup (Windows)
 
 | Task | Status | Notes |
 |------|--------|-------|
-| Initialize Next.js 16.5.3 project | Done | App Router and TypeScript template |
+| Initialize Next.js 16.5.3 project | Done | App Router and TypeScript |
 | Install React 19.3.1 | Done | Project dependency |
-| Configure TypeScript | Done | Strict mode enabled |
+| Configure TypeScript | Done | Strict mode |
 | Integrate Tailwind CSS 4.3.3 | Done | Initial project setup |
 | Configure ESLint | Done | Next.js configuration |
-| Install dependencies | Done | `npm install` |
+| Install dependencies | Done | npm install |
 | Production build | Passed | Verified in Windows environment |
 
-### Commands Executed
-
-```bash
-npx create-next-app@latest llm-cost-optimizer --typescript --tailwind --eslint --app
-npm install
-npm run build
-```
-
-## December 19, 2026 (Ubuntu WSL2 Environment)
-
-### Completed Work
+## December 19, 2026 — WSL2 Setup
 
 | Task | Status | Notes |
 |------|--------|-------|
-| Verify Node.js v24.24.0 | Done | `node --version` |
-| Verify npm 11.21.3 | Done | `npm --version` |
-| Verify Git 2.53.0 | Done | `git --version` |
-| Copy project to Ubuntu WSL2 | Done | `/home/sabhi/llm-cost-optimizer` |
-| Install dependencies using `npm ci` | Done | Reproducible install from lockfile |
-| Initialize Git repository on `main` | Done | Git initialized and first commit created |
-| Verify ESLint | Passed | `npm run lint` |
+| Verify Node.js v24.24.0 | Done | Ubuntu WSL2 |
+| Verify npm 11.21.3 | Done | Ubuntu WSL2 |
+| Verify Git 2.53.0 | Done | Ubuntu WSL2 |
+| Install dependencies using npm ci | Done | Reproducible installation |
+| Initialize Git repository | Done | Main branch |
+| Verify ESLint | Passed | npm run lint |
 
-### Commands Executed
+## December 20–21, 2026 — Core MVP Implementation
 
-```bash
-node --version
-npm --version
-git --version
-npm ci
-npm run lint
-git init -b main
-git add .
-git commit -m "chore: initialize Next.js project in WSL"
-```
+| Task | Status | Notes |
+|------|--------|-------|
+| Workload input form | Done | Multiple workloads supported |
+| Provider and model catalog | Done | Supported pricing catalog |
+| Deterministic cost engine | Done | Local pricing data |
+| Batch processing scenario | Done | Eligibility-based estimates |
+| Prompt caching scenario | Done | Cache savings estimates |
+| Results dashboard | Done | Cost and savings breakdown |
+| Lead capture UI and API | Done | Validation and database integration |
+| UUID-based report generation | Done | Report snapshots stored in PostgreSQL |
+| Public report retrieval | Done | Report pages use UUID identifiers |
+| Automated tests | Passed | 19 tests across 3 test files |
 
-### Known Issues / TODOs
+## December 22, 2026 — Verification and Deployment
 
-- [ ] Automated test suite not configured
-- [ ] CI/CD workflow not configured
-- [ ] `.env.example` not created
-- [ ] Documentation foundation still in progress
-- [ ] Production build not verified in Ubuntu WSL2
-- [ ] Workload input form not implemented
-- [ ] Model and pricing catalog not implemented
-- [ ] Cost calculation and optimization engine not implemented
-- [ ] AI-assisted workload intake not implemented
-- [ ] Results dashboard not implemented
-- [ ] Backend lead capture not implemented
-- [ ] Shareable public reports not implemented
+| Task | Status | Notes |
+|------|--------|-------|
+| TypeScript type checking | Passed | npx tsc --noEmit |
+| ESLint | Passed | npm run lint |
+| Automated tests | Passed | npm test — 19 tests |
+| Production build | Passed | npm run build |
+| GitHub repository push | Done | Main branch |
+| Vercel production deployment | Done | Public deployment |
+| Production workload report test | Passed | Report generated successfully |
+| Report refresh/retrieval test | Passed | Saved report remained accessible |
+| Lead submission UI test | Passed | Success confirmation displayed |
+
+## Remaining Work
+
+- [ ] AI-assisted natural-language workload intake
+- [ ] Advanced model downgrade and request-routing recommendations
+- [ ] Committed-capacity optimization, subject to verified provider terms
+- [ ] Public report access-control and privacy review
+- [ ] API rate limiting and request body size limits
+- [ ] Dedicated Reports API tests
+- [ ] CI/CD pipeline
+- [ ] Final security review
+
+## Notes
+
+- The application provides workload-based cost estimates, not real-time API usage monitoring.
+- AI-assisted intake is planned; the current calculator uses manual workload entry.
+- Production deployment and basic user flows have been tested. Further security and privacy review remains necessary.
+- Pricing estimates must use verified provider pricing sources only.

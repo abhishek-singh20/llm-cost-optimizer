@@ -4,10 +4,10 @@
 
 This document defines the model tier categorization used in the LLM Cost Optimizer for grouping generative models by capability, cost, and recommended use cases. **Tier categories are provisional recommendations for cost optimization, not guaranteed quality rankings.** Models within the same tier may differ in specific capabilities (reasoning, coding, multilingual, etc.). Always validate model fit for your workload.
 
-**Verification Date:** December 19, 2026  
+**Verification Date:** December 22, 2026
 **Note:** Model availability can change. Refresh this catalog against official provider documentation before deployment.
 
-**Model-ID Verification Summary:** 17 model IDs tracked. 13 verified. 4 unverified. Verification percentage: 76.5%.  
+**Model-ID Verification Summary:** 17 model IDs tracked. 13 verified. 4 unverified. Verification percentage: 76.5%.
 **Pricing:** Some prices are verified in `PRICING_SOURCES.md`; other pricing remains PENDING.
 
 ---
@@ -15,7 +15,7 @@ This document defines the model tier categorization used in the LLM Cost Optimiz
 ## Generative Model Tiers
 
 ### OpenAI
-**Source:** https://developers.openai.com/api/docs/models  
+**Source:** https://developers.openai.com/api/docs/models
 **Verified:** December 19, 2026
 
 | Tier | Models | Model-ID Status | Notes |
@@ -29,19 +29,19 @@ This document defines the model tier categorization used in the LLM Cost Optimiz
 ---
 
 ### Anthropic
-**Source:** https://platform.claude.com/docs/en/models/overview  
-**Verified:** December 19, 2026
+**Source:** https://platform.claude.com/docs/en/models/overview
+**Verified:** December 19, 2026; status rechecked December 22, 2026
 
 | Tier | Models | Model-ID Status | Notes |
 |------|--------|-----------------|-------|
-| **Flagship / Premium** | `claude-opus-5-5` | ✅ Model ID Verified | Appears in official model documentation |
-| **Mid-tier / Balanced** | `claude-sonnet-5-5` | ✅ Model ID Verified | Appears in official model documentation |
+| **Flagship / Premium** | `claude-opus-5-5` | ✅ Model ID Verified | Active Legacy model |
+| **Mid-tier / Balanced** | `claude-sonnet-5-5` | ✅ Model ID Verified | Active Legacy model |
 | **Small / Economy** | `claude-haiku-5-5` | ✅ Model ID Verified | Appears in official model documentation |
 
 ---
 
 ### Google Gemini
-**Source:** https://ai.google.dev/gemini-api/docs/models  
+**Source:** https://ai.google.dev/gemini-api/docs/models
 **Verified:** December 19, 2026
 
 | Tier | Models | Model-ID Status | Notes |
@@ -55,7 +55,7 @@ This document defines the model tier categorization used in the LLM Cost Optimiz
 ---
 
 ### Mistral
-**Source:** https://docs.mistral.ai/models  
+**Source:** https://docs.mistral.ai/models
 **Verified:** December 19, 2026
 
 | Tier | Models | Model-ID Status | Notes |
@@ -67,7 +67,7 @@ This document defines the model tier categorization used in the LLM Cost Optimiz
 ---
 
 ### DeepSeek
-**Source:** https://api-docs.deepseek.com/  
+**Source:** https://api-docs.deepseek.com/
 **Verified:** December 19, 2026
 
 | Tier | Models | Model-ID Status | Notes |
@@ -81,17 +81,17 @@ This document defines the model tier categorization used in the LLM Cost Optimiz
 ---
 
 ### Groq (Hosted Open-Weight Provider)
-**Source:** https://console.groq.com/docs/models  
-**Verified:** December 19, 2026
+**Source:** https://console.groq.com/docs/models
+**Verified:** December 19, 2026; status rechecked December 22, 2026
 
 | Tier | Models | Model-ID Status | Notes |
 |------|--------|-----------------|-------|
-| **Flagship / Premium** | `openai/gpt-oss-120b` | ✅ Model ID Verified | Appears in official supported-model documentation |
+| **Flagship / Premium** | `openai/gpt-oss-120b` | ✅ Model ID Verified | Supported model |
 | **Mid-tier / Balanced** | — | ❓ UNVERIFIED | No mid-tier model ID verified at source |
-| **Small / Economy** | `openai/gpt-oss-20b` | ✅ Model ID Verified | Appears in official supported-model documentation |
-| **Other** | `llama-3.3-70b-versatile`, `llama-3.1-8b-instant` | ❓ UNVERIFIED | Model IDs not confirmed in official docs; no deprecation notice found |
+| **Small / Economy** | `openai/gpt-oss-20b` | ✅ Model ID Verified | Supported model |
+| **Deprecated** | `llama-3.3-70b-versatile`, `llama-3.1-8b-instant` | ❌ Deprecated / shut down | Shutdown date: August 16, 2026 for free and developer tiers |
 
-**Limitation:** Two Groq model IDs verified. Remaining model IDs UNVERIFIED. No official deprecation notice found for Llama models.
+**Limitation:** Two Groq model IDs are verified and supported in this catalog. The two listed Llama IDs have been deprecated and shut down for free and developer tiers.
 
 ---
 
@@ -123,12 +123,12 @@ This document defines the model tier categorization used in the LLM Cost Optimiz
 
 ---
 
-## Optimization Notes (MVP Scope)
+## Optimization Strategies (Current and Planned)
 
-- **Tier downgrade** (Flagship → Mid-tier → Small) is highest-impact. Validate with A/B testing.
+- **Tier downgrade** (Flagship → Mid-tier → Small) is a planned optimization; it is not implemented in the MVP. Validate with A/B testing before recommending migrations.
 - **Prompt caching** applies when repeated-prefix share > 0% (support varies by provider/model).
 - **Batch discounts** are applied only when verified in official provider/model documentation. OpenAI's documented 50% discount may be applied. Other providers' batch discounts remain PENDING.
-- **Request routing** selects cheapest provider for compatible models (e.g., `openai/gpt-oss-120b` or `openai/gpt-oss-20b` on Groq vs other hosts).
+- **Request routing** is a planned optimization and is not implemented in the MVP. Any future routing must compare compatible models and verified provider prices.
 - **Committed-capacity discounts** are not modeled unless exact official rates and eligibility terms are verified. Currently these remain PENDING.
 - Do not imply quality equivalence between models without empirical testing.
 
@@ -144,7 +144,7 @@ This document defines the model tier categorization used in the LLM Cost Optimiz
 | Google | ❓ 2 candidate model IDs tracked; both UNVERIFIED; no verified flagship |
 | Mistral all three tiers | ✅ 3 Model IDs Verified |
 | DeepSeek flagship/mid-tier | ✅ 2 Model IDs Verified; economy UNVERIFIED |
-| Groq | ✅ 2 Model IDs Verified (gpt-oss-120b, gpt-oss-20b); others UNVERIFIED |
+| Groq | ✅ 2 Model IDs verified; 2 Llama model IDs deprecated/shut down |
 | Embedding models | No embedding model IDs currently tracked or verified |
 | Pricing (input/output/cache/batch) | Partial — see `PRICING_SOURCES.md` for verified prices |
 | Tier migration triggers | ⏳ PENDING — requires empirical validation |
@@ -164,4 +164,4 @@ Provider documentation URLs (verification status per above):
 
 ---
 
-*This document reflects model-ID verification status as of December 19, 2026. Model catalogs change frequently. Confirm all model IDs, availability, and pricing at source URLs before production use. Do not use for cost estimates until pricing is verified in `PRICING_SOURCES.md`.*
+*This document reflects model-ID verification status as of December 22, 2026. Model catalogs change frequently. Confirm all model IDs, availability, and pricing at source URLs before production use. Do not use for cost estimates until pricing is verified in `PRICING_SOURCES.md`.*

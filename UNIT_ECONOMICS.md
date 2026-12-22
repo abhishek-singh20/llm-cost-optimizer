@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document models the unit economics of the LLM Cost Optimizer business. **No financial modeling has been completed yet — this is a framework document with assumption placeholders.** All figures are **assumptions or hypotheses** unless explicitly marked as verified. No customer numbers, revenue, conversion rates, or actual operating costs have been measured.
+This document models the unit economics of the LLM Cost Optimizer business. This is an assumption-based illustrative financial model, not a model based on actual operating data. All figures are **assumptions or hypotheses** unless explicitly marked as verified. No customer numbers, revenue, conversion rates, or actual operating costs have been measured.
 
 ---
 
@@ -148,12 +148,12 @@ Break-even customers = Total Shared Fixed Operating Costs / Blended Positive Con
 
 | Constraint | Value | Implementation |
 |------------|-------|----------------|
-| **AI Intake Daily Cap** | $5/day hard cap | Atomic, concurrency-safe spend accounting in AI Intake Proxy (e.g., Redis INCR with Lua script or DB transaction); reject requests with 429 when daily spend ≥ $5 |
+| **AI Intake Daily Cap** | Proposed $5/day hard cap (not implemented) | Atomic, concurrency-safe spend accounting in AI Intake Proxy (e.g., Redis INCR with Lua script or DB transaction); reject requests with 429 when daily spend ≥ $5 |
 | **Monthly AI Spend Ceiling** | Theoretical max ~$150/mo (30 × $5) | Not a guaranteed ceiling — actual spend depends on usage; budget alert at 80% ($4/day) |
 | **Per-Request Cost** | **Unverified** — provider, model, token usage, and official pricing not yet selected | Do not imply Claude or GPT-4o-mini selected; cost per call TBD |
 | **Max Daily Intake Calls** | Depends on model/pricing (TBD) | TBD |
 
-**Hard Cap Implementation (Required):**
+**Hard Cap Implementation (Required Before Enabling AI Intake — Not Implemented):**
 - Atomic, concurrency-safe spend accounting in AI Intake Proxy (e.g., Redis INCR with Lua script or DB transaction with row-level locking)
 - Reject requests with 429 when daily spend ≥ $5
 - **Fail-closed:** If spend tracking is unavailable (Redis/DB down), reject AI intake requests and fall back to manual entry
@@ -185,13 +185,13 @@ Break-even customers = Total Shared Fixed Operating Costs / Blended Positive Con
 | Scope Element | Included in Unit Economics |
 |---------------|----------------------------|
 | Workload input form + persistence | ✅ Hosting/DB marginal allocation included |
-| AI-assisted intake (optional) | ✅ AI API costs modeled with $5/day cap |
+| AI-assisted intake (optional) | ❌ Planned only; intake and spend cap are not implemented |
 | Multi-provider pricing catalog | ✅ No incremental cost (local JSON) |
 | Deterministic cost engine | ✅ No incremental cost (local compute) |
-| Optimization levers (downgrade, caching, batch, routing) | ✅ No incremental cost |
+| Optimization scenarios | ✅ Batch and caching implemented; downgrade and routing recommendations not implemented |
 | Results dashboard + savings breakdown | ✅ Hosting/DB marginal allocation included |
 | Email lead capture + persistence | ✅ Email service + DB marginal allocation modeled |
-| Shareable public reports (PII excluded) | ✅ Hosting/DB marginal allocation modeled |
+| UUID-based report retrieval | ✅ Hosting/DB costs modeled; privacy review pending, PII exclusion not verified |
 | **Not in MVP (excluded from economics):** | |
 | Real-time monitoring / live API ingestion | ❌ Excluded |
 | Anomaly detection / alerts | ❌ Excluded |
@@ -300,4 +300,4 @@ Break-even customers = Total Shared Fixed Operating Costs / Blended Positive Con
 
 ---
 
-*This document reflects assumption-based unit economics as of December 19, 2026. No financial modeling has been completed with real data. All figures are assumptions or targets. **Variable costs can exceed revenue under current assumptions; gross margins can be negative.** Do not use for financial planning. Document will be updated as real data becomes available.*
+*This document reflects assumption-based unit economics as of December 22, 2026. No actual operating or customer financial data has been used. All figures are assumptions or targets. **Variable costs can exceed revenue under current assumptions; gross margins can be negative.** Do not use for financial planning. Document will be updated as real data becomes available.*

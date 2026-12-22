@@ -29,6 +29,9 @@ Extract the following fields for each workload described:
 
 Rules:
 - Return a JSON object with a "workloads" array containing one entry per workload described.
+- Provider values must use lowercase IDs: "openai", "anthropic", "google", "mistral", "deepseek", or "groq".
+- Map these IDs to the application's supported ProviderName values before using the pricing engine.
+- A valid provider does not guarantee that the supplied model ID is valid.
 - If the user describes multiple distinct workloads, create multiple entries.
 - Do NOT invent missing values. For any field where the user's description does not provide enough information, return null.
 - Do NOT calculate costs or savings.
