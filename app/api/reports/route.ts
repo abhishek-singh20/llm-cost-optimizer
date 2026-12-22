@@ -263,7 +263,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   // Store the report.
   try {
     const snapshot = JSON.stringify(reportData);
-    insertReport(reportId, snapshot);
+    await insertReport(reportId, snapshot);
   } catch (error) {
     console.error("Database insert error:", error);
     return NextResponse.json(

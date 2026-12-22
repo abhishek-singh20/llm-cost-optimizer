@@ -17,20 +17,14 @@ const leadSchema = z.object({
 type LeadInput = z.infer<typeof leadSchema>;
 
 /**
- * Checks if an error is a SQLite UNIQUE constraint violation.
- * First verifies the error is an Error instance with the expected message,
- * then safely checks the optional code property without using `any`.
+ * Checks if PostgreSQL reports a unique constraint violation.
  */
 function isUniqueConstraintError(error: unknown): boolean {
   if (!(error instanceof Error)) {
     return false;
   }
-  if (!error.message.includes("UNIQUE constraint failed")) {
-    return false;
-  }
-  // Safely check optional code property using type guard.
   const errorWithCode = error as Error & { code?: string };
-  return errorWithCode.code === "SQLITE_CONSTRAINT_UNIQUE";
+  return errorWithCode.code === "23505";
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
@@ -71,20 +65,20 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   }
 
   // Check for duplicate email BEFORE inserting (normalized lowercase search).
-  const existingLead = getLeadByEmail(email);
+  const existingLead = await getLeadByEmail(email);
   if (existingLead) {
     return NextResponse.json({ error: "A lead with this email already exists" }, { status: 409 });
   }
 
   // Insert the lead.
   try {
-    const lead: Lead = insertLead(name, email, consent);
+    const lead: Lead = await insertLead(name, email, consent);
     return NextResponse.json(
       { id: lead.id, name: lead.name, email: lead.email, created_at: lead.created_at },
       { status: 201 }
     );
   } catch (error) {
-    // Handle SQLite UNIQUE constraint violation (race condition prevention).
+    // Handle PostgreSQL UNIQUE constraint violation (race condition prevention).
     if (isUniqueConstraintError(error)) {
       return NextResponse.json({ error: "A lead with this email already exists" }, { status: 409 });
     }

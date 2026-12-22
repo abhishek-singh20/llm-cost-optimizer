@@ -30,8 +30,8 @@ const validLead = {
 describe("Leads API security", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    getLeadByEmail.mockReturnValue(undefined);
-    insertLead.mockReturnValue({
+    getLeadByEmail.mockResolvedValue(undefined);
+    insertLead.mockResolvedValue({
       id: 1,
       name: "Test User",
       email: "test@example.com",
@@ -68,7 +68,7 @@ describe("Leads API security", () => {
   });
 
   it("rejects duplicate email addresses", async () => {
-    getLeadByEmail.mockReturnValue({
+    getLeadByEmail.mockResolvedValue({
       id: 2,
       name: "Existing User",
       email: "test@example.com",

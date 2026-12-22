@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-LLM Cost Optimizer is a **workload-based LLM cost analysis and optimization web application** under development. The planned application will let users enter workload details — provider, model, request volume, token usage, task type, and optimization preferences — to estimate current spend, compare suitable alternatives, and calculate potential savings. Optional AI-assisted natural-language intake and manual workload entry are planned features. This is **not** a real-time API monitoring or live usage tracking platform.
+LLM Cost Optimizer is a workload-based LLM cost analysis web application with a working MVP. Users can enter workload details, including provider, model, request volume, token usage, task type, and quality requirements, to estimate monthly and annual costs and compare potential savings from batch processing and prompt caching. This is not a real-time API monitoring or live usage tracking platform.
 
 ## Technology Stack
 
@@ -28,20 +28,26 @@ LLM Cost Optimizer is a **workload-based LLM cost analysis and optimization web 
 
 1. **Navigate to the project**
    ```bash
-   cd /path/to/llm-cost-optimizer
+   cd ~/llm-cost-optimizer
    ```
 
-2. **Install dependencies** (using `npm ci` for reproducible installs)
+2. **Configure environment variables**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Open `.env.local` and replace the placeholder `DATABASE_URL` with your Neon PostgreSQL connection string. Keep this file private and never commit it.
+
+3. **Install dependencies** (using `npm ci` for reproducible installs)
    ```bash
    npm ci
    ```
 
-3. **Start the development server**
+4. **Start the development server**
    ```bash
    npm run dev
    ```
 
-4. **Open in browser**
+5. **Open in browser**
    Navigate to http://localhost:3000
 
 ## Development Commands
@@ -51,12 +57,13 @@ LLM Cost Optimizer is a **workload-based LLM cost analysis and optimization web 
 | `npm run dev` | Start development server |
 | `npm run build` | Create production build |
 | `npm run start` | Start production server |
+| `npm test` | Run Vitest test suite |
 | `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Run TypeScript type checking |
 
 ## Current Project Status
 
-**Part 1: Documentation Foundation - IN PROGRESS**
-
+**Core Workload Calculator and Report Generation MVP - IMPLEMENTED**
 ### Completed Setup (December 18–19, 2026)
 - ✅ Next.js project initialized (v16.5.3) on Windows — **December 18**
 - ✅ React 19.3.1 installed
@@ -67,18 +74,24 @@ LLM Cost Optimizer is a **workload-based LLM cost analysis and optimization web 
 - ✅ Node.js v24.24.0, npm 11.21.3, Git 2.53.0 verified on Ubuntu — **December 19**
 - ✅ Git repository initialized on `main` branch with first commit — **December 19**
 - ✅ Production build succeeded in Windows environment — **December 18**
+### Implemented Features
+- [x] Workload input form and multiple workload calculations
+- [x] Multi-provider model and pricing catalog
+- [x] Deterministic cost calculation engine
+- [x] Results dashboard with savings breakdown and comparisons
+- [x] Batch processing and prompt caching savings calculations
+- [x] Lead capture API with backend persistence
+- [x] Automated tests (Vitest)
+- [x] UUID-based report generation and retrieval through shareable report URLs
 
-### Planned Features (Not Yet Implemented)
-- [ ] Workload input form with multiple workload lines and persistence
+### Remaining Features
 - [ ] AI-assisted natural-language workload intake with manual fallback
-- [ ] Multi-provider model and pricing catalog
-- [ ] Deterministic cost calculation and optimization engine
-- [ ] Optimization recommendations: model downgrade, prompt caching, batch processing, request routing, and committed capacity only where verified
-- [ ] Results dashboard with savings breakdown and comparisons
-- [ ] Email lead capture with backend persistence
-- [ ] Shareable public report URL with private information excluded
-- [ ] Automated tests and CI/CD
-- [ ] `.env.example` and security controls
+- [ ] Advanced recommendations: model downgrade, request routing, and committed-capacity optimization
+- [ ] Access controls and privacy review for public report URLs
+- [ ] API rate limiting and request body size limits
+- [ ] Dedicated Reports API tests
+- [ ] CI/CD pipeline
+- [ ] Final security review
 
 ---
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducer, useEffect, useMemo } from "react";
+import { useReducer, useEffect, useMemo, useState } from "react";
 import {
   calculateBaseCost,
   calculateBatchScenario,
@@ -391,6 +391,17 @@ export default function Home() {
     drafts: {},
     initialized: false,
   });
+  const [isGeneratingReport, setIsGeneratingReport] = useState(false);
+  const [reportError, setReportError] = useState("");
+
+  const [leadName, setLeadName] = useState("");
+  const [leadEmail, setLeadEmail] = useState("");
+  const [leadConsent, setLeadConsent] = useState(false);
+  const [leadWebsite, setLeadWebsite] = useState("");
+  const [isSubmittingLead, setIsSubmittingLead] = useState(false);
+  const [leadMessage, setLeadMessage] = useState("");
+  const [leadError, setLeadError] = useState("");
+
 
   useEffect(() => {
     let mounted = true;
@@ -598,6 +609,101 @@ export default function Home() {
 
   const formIsValid = allWorkloadsValid(state.workloads, state.drafts);
   const disabled = !state.initialized;
+
+  const handleLeadSubmit = async (event: React.FormEvent<HTMLFormElement>): Promise<void> => {
+    event.preventDefault();
+    setIsSubmittingLead(true);
+    setLeadMessage("");
+    setLeadError("");
+
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: leadName,
+          email: leadEmail,
+          consent: leadConsent,
+          website: leadWebsite,
+        }),
+      });
+
+      const data: { error?: string; message?: string } = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to submit your details.");
+      }
+
+      setLeadMessage("Thank you! Your details have been submitted successfully.");
+      setLeadName("");
+      setLeadEmail("");
+      setLeadConsent(false);
+      setLeadWebsite("");
+    } catch (error) {
+      setLeadError(error instanceof Error ? error.message : "Something went wrong.");
+    } finally {
+      setIsSubmittingLead(false);
+    }
+  };
+
+  const handleGenerateReport = async (): Promise<void> => {
+    if (!state.initialized || state.workloads.length === 0 || !formIsValid) {
+      setReportError("Please complete and correct all workload fields first.");
+      return;
+    }
+
+    setIsGeneratingReport(true);
+    setReportError("");
+
+    try {
+      const response = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          workloads: state.workloads.map((w) => ({
+            provider: w.provider,
+            model: w.model,
+            monthlyRequests: w.monthlyRequests,
+            avgInputTokens: w.avgInputTokens,
+            avgOutputTokens: w.avgOutputTokens,
+            repeatedPrefixShare: w.repeatedPrefixShare,
+            batchEligible: w.batchEligible,
+            taskType: w.taskType,
+            qualityRequirement: w.qualityRequirement,
+            cacheReadTokensPerRequest: w.cacheReadTokensPerRequest,
+            cacheWriteTokensPerRequest: w.cacheWriteTokensPerRequest,
+            retentionWindow: w.retentionWindow,
+            pricingPeriod: w.pricingPeriod,
+          })),
+        }),
+      });
+
+      const data: {
+        url?: string;
+        error?: string;
+        errors?: Array<{ message: string }>;
+      } = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error ||
+          data.errors?.map((item) => item.message).join(", ") ||
+          "Failed to generate report."
+        );
+      }
+
+      if (!data.url || !data.url.startsWith("/report/")) {
+        throw new Error("The server returned an invalid report URL.");
+      }
+
+      window.location.href = data.url;
+    } catch (error) {
+      setReportError(
+        error instanceof Error ? error.message : "Something went wrong."
+      );
+      setIsGeneratingReport(false);
+    }
+  };
 
   return (
     <main className="container mx-auto p-6 max-w-6xl bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 min-h-screen">
@@ -1088,9 +1194,106 @@ export default function Home() {
                 never treated as zero.
               </p>
             )}
+
+            <div className="mt-6 flex flex-col items-start gap-3">
+              <button
+                type="button"
+                onClick={handleGenerateReport}
+                disabled={!state.initialized || !formIsValid || isGeneratingReport || !totals.baseComplete}
+                className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isGeneratingReport ? "Generating Report..." : "Generate Report"}
+              </button>
+
+              {reportError && (
+                <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+                  {reportError}
+                </p>
+              )}
+            </div>
           </section>
         </>
       )}
+      <section className="mt-10 rounded-xl border border-zinc-200 dark:border-zinc-700 p-6">
+        <h2 className="text-lg font-bold mb-2">Stay Updated</h2>
+        <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-5">
+          Leave your details if you would like to receive updates about this project.
+        </p>
+
+        <form onSubmit={handleLeadSubmit} className="max-w-lg space-y-4">
+          <div>
+            <label htmlFor="lead-name" className="block text-sm font-medium mb-1">
+              Name
+            </label>
+            <input
+              id="lead-name"
+              type="text"
+              value={leadName}
+              onChange={(e) => setLeadName(e.target.value)}
+              required
+              minLength={2}
+              maxLength={100}
+              autoComplete="name"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-sm"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="lead-email" className="block text-sm font-medium mb-1">
+              Email
+            </label>
+            <input
+              id="lead-email"
+              type="email"
+              value={leadEmail}
+              onChange={(e) => setLeadEmail(e.target.value)}
+              required
+              maxLength={254}
+              autoComplete="email"
+              className="w-full rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-sm"
+            />
+          </div>
+
+          <input
+            type="text"
+            name="website"
+            value={leadWebsite}
+            onChange={(e) => setLeadWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="hidden"
+          />
+
+          <label className="flex items-start gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={leadConsent}
+              onChange={(e) => setLeadConsent(e.target.checked)}
+              required
+              className="mt-1"
+            />
+            <span>
+              I agree to be contacted by email about updates to this project.
+            </span>
+          </label>
+
+          <button
+            type="submit"
+            disabled={isSubmittingLead || !leadConsent}
+            className="rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isSubmittingLead ? "Submitting..." : "Submit"}
+          </button>
+
+          {leadMessage && (
+            <p role="status" className="text-sm text-green-600">{leadMessage}</p>
+          )}
+          {leadError && (
+            <p role="alert" className="text-sm text-red-600">{leadError}</p>
+          )}
+        </form>
+      </section>
     </main>
   );
 }

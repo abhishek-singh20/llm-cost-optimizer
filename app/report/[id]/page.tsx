@@ -58,7 +58,7 @@ async function ReportContent({ params }: ReportPageProps) {
 
   const { id } = await params;
 
-  const report = getReportById(id);
+  const report = await getReportById(id);
 
   if (!report) {
     notFound();
