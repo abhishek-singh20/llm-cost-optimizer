@@ -10,7 +10,7 @@
 | Integrate Tailwind CSS 4.3.3 | Done | Initial project setup |
 | Configure ESLint | Done | Next.js configuration |
 | Install dependencies | Done | npm install |
-| Production build | Passed | Verified in Windows environment |
+| Production build | Passed | Final production build verified in WSL2 on Dec 22; Windows encountered an SWC Code Integrity issue |
 
 ## December 19, 2026 — WSL2 Setup
 
@@ -50,7 +50,7 @@
 | Vercel production deployment | Done | Public deployment |
 | Production workload report test | Passed | Report generated successfully |
 | Report refresh/retrieval test | Passed | Saved report remained accessible |
-| Lead submission UI test | Passed | Success confirmation displayed |
+| Lead submission UI test | Passed | Success confirmation displayed; production database row not independently verified |
 
 ## Remaining Work
 
