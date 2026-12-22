@@ -987,7 +987,7 @@ export default function Home() {
                   value={w.taskType}
                   onChange={(e) => updateTextWorkload(w.id, "taskType", e.target.value)}
                   disabled={disabled}
-                  className="p-1 border rounded w-full"
+                  className="p-1 border rounded w-full bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white border-zinc-300 dark:border-zinc-600"
                 >
                   <option value="">Select task type</option>
                   {taskTypes.map((t) => (
@@ -1007,7 +1007,7 @@ export default function Home() {
                   value={w.qualityRequirement}
                   onChange={(e) => updateTextWorkload(w.id, "qualityRequirement", e.target.value)}
                   disabled={disabled}
-                  className="p-1 border rounded w-full"
+                  className="p-1 border rounded w-full bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white border-zinc-300 dark:border-zinc-600"
                 >
                   <option value="">Select quality requirement</option>
                   {qualityRequirements.map((q) => (
